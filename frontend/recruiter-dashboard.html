@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard | JobConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">JobConnect</h2>
+        <div class="nav-links">
+            <a href="jobs.html">Find Jobs</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <section class="jobs-container">
+        <h1>Recruiter Dashboard</h1>
+        <p>Welcome, <span id="userEmail"></span></p>
+
+        <div class="form-container">
+            <h2>Post a New Job</h2>
+
+            <form id="jobForm">
+                <input type="text" id="jobTitle" placeholder="Job Title" required>
+                <input type="text" id="companyName" placeholder="Company Name" required>
+                <input type="text" id="location" placeholder="Location" required>
+
+                <select id="jobType" required>
+                    <option value="">Select Job Type</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Remote">Remote</option>
+                </select>
+
+                <input type="text" id="salary" placeholder="Salary">
+                <textarea id="description" placeholder="Job Description" required></textarea>
+                <textarea id="requirements" placeholder="Requirements"></textarea>
+
+                <button type="submit">Post Job</button>
+            </form>
+
+            <p id="message"></p>
+        </div>
+
+        <h2>My Posted Jobs</h2>
+        <div id="myJobs"></div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Applicants</h2>
+        <p>View candidates who applied for your jobs.</p>
+
+        <div id="applicantsList">
+            Select a job to view applicants.
+        </div>
+    </section>
+
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if (!checkAccess("recruiter")) {
+            document.body.style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

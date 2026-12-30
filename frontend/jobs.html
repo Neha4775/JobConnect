@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs | JobConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">JobConnect</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <section class="jobs-container">
+        <h1>Find Your Dream Job</h1>
+
+        <div class="search-box">
+            <input type="text" id="keyword" placeholder="Job title or company">
+            <input type="text" id="location" placeholder="Location">
+            <select id="jobType">
+                <option value="">All Job Types</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Internship">Internship</option>
+                <option value="Remote">Remote</option>
+            </select>
+            <button onclick="searchJobs()">Search Jobs</button>
+        </div>
+
+        <p id="message"></p>
+        <div id="jobsList"></div>
+    </section>
+
+    <script src="js/jobs.js"></script>
+</body>
+</html>

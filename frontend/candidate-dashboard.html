@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard | JobConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">JobConnect</h2>
+        <div class="nav-links">
+            <a href="jobs.html">Find Jobs</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <section class="jobs-container">
+        <h1>Candidate Dashboard</h1>
+        <p>Welcome, <span id="userEmail"></span></p>
+
+        <h2>Available Jobs</h2>
+        <div id="jobsList">Loading jobs...</div>
+    </section>
+    <section class="dashboard-section">
+        <h2>My Applications</h2>
+        <div id="myApplications">
+            Loading applications...
+        </div>
+    </section>
+
+    <script src="js/candidate.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if (!checkAccess("candidate")) {
+            document.body.style.display = "none";
+        }
+    </script>
+</body>
+
+</html>
